@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="2;url=login.html">
+    <title>R9 Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .top-bar-animated {
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .logo-pulse {
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out 0.3s both;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- UNIVERSITY TOP BAR -->
+    <div class="top-bar-animated bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-center gap-4">
+            <img src="logo.png" alt="Universite BADJI Mokhtar Annaba" class="h-14 w-auto logo-pulse object-contain">
+            <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
+            <div class="hidden sm:flex flex-col">
+                <span class="text-sm font-bold text-slate-800 tracking-tight">Universite BADJI Mokhtar Annaba</span>
+                <span class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Espace de Travail R9</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redirect Content -->
+    <div class="flex-1 flex flex-col items-center justify-center">
+        <div class="fade-in text-center">
+            <div class="relative h-16 w-16 mx-auto mb-6">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-200"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-indigo-600 border-t-transparent spinner"></div>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight mb-2">R9 Workspace</h1>
+            <p class="text-slate-500 text-sm">Redirecting to login...</p>
+            <p class="text-slate-400 text-xs mt-4">If you are not redirected, <a href="login.html" class="text-indigo-600 hover:text-indigo-700 font-medium underline underline-offset-2 transition-colors">click here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

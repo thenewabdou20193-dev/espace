@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workspace Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* ===== BUTTON ANIMATIONS ===== */
+        .btn-animated {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-animated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-animated:active {
+            transform: translateY(0) scale(0.97);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .btn-animated::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .btn-animated:hover::after {
+            transform: translateX(100%);
+        }
+
+        /* Sidebar nav link animations */
+        .nav-link-animated {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .nav-link-animated:hover {
+            transform: translateX(4px);
+        }
+        .nav-link-animated::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) scaleY(0);
+            width: 3px;
+            height: 60%;
+            background: #4f46e5;
+            border-radius: 0 4px 4px 0;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-link-animated:hover::before {
+            transform: translateY(-50%) scaleY(1);
+        }
+
+        /* Top bar slide-down animation */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .top-bar-animated {
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Logo pulse animation */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .logo-pulse {
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        /* Card entrance */
+        @keyframes cardEntrance {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .card-entrance {
+            animation: cardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center h-screen flex-col">
+
+    <!-- UNIVERSITY TOP BAR -->
+    <div class="top-bar-animated fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-center gap-4">
+            <img src="logo.png" alt="Universite BADJI Mokhtar Annaba" class="h-14 w-auto logo-pulse object-contain">
+            <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
+            <div class="hidden sm:flex flex-col">
+                <span class="text-sm font-bold text-slate-800 tracking-tight">Universite BADJI Mokhtar Annaba</span>
+                <span class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Espace de Travail R9</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spacer for fixed top bar -->
+    <div class="h-20"></div>
+
+    <div class="card-entrance bg-white p-10 rounded-3xl shadow-sm border border-slate-100 w-[400px] mt-4">
+        <div class="mb-8 text-center">
+            <div class="h-12 w-12 bg-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg shadow-indigo-200">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Workspace R9</h1>
+            <p class="text-slate-500 text-sm mt-1">Sign in to your Espace de Travail</p>
+        </div>
+        
+        <div id="errorBox" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-xl mb-4 text-center font-medium border border-red-100">
+            Invalid credentials. Please try again.
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-slate-500 text-xs font-semibold mb-2 uppercase tracking-wide">Email</label>
+                <input type="email" id="email" class="w-full border border-slate-200 bg-slate-50 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="name@univ.edu">
+            </div>
+            <div>
+                <label class="block text-slate-500 text-xs font-semibold mb-2 uppercase tracking-wide">Password</label>
+                <input type="password" id="pass" class="w-full border border-slate-200 bg-slate-50 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="••••••••">
+            </div>
+            <button onclick="handleLogin()" class="btn-animated w-full bg-slate-900 text-white py-3 rounded-xl font-medium hover:bg-slate-800 mt-2 cursor-pointer">
+                Continue to Dashboard
+            </button>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-400 space-y-1.5 text-center">
+            <p class="font-medium text-slate-500 mb-2">Hackathon Demo Accounts (Pass: 123)</p>
+            <p>Admin: <span class="font-mono text-slate-600">doyen@univ.edu</span></p>
+            <p>Chef 1: <span class="font-mono text-slate-600">chef1@univ.edu</span></p>
+            <p>Chef 2: <span class="font-mono text-slate-600">chef2@univ.edu</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize fake database if it doesn't exist
+        if(!localStorage.getItem('tasks_db')) {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            
+            localStorage.setItem('tasks_db', JSON.stringify([
+                { id: 1, dept: "Chef Departement 1", text: "Validate Semester Grades", status: "Pending", deadline: tomorrow.toISOString().split('T')[0] },
+                { id: 2, dept: "Chef Departement 1", text: "Update Curriculum Docs", status: "Done", deadline: today.toISOString().split('T')[0] },
+                { id: 3, dept: "Chef Departement 2", text: "Approve Faculty Absences", status: "Pending", deadline: nextWeek.toISOString().split('T')[0] },
+                { id: 4, dept: "Chef Departement 2", text: "Submit Budget Review", status: "Pending", deadline: tomorrow.toISOString().split('T')[0] }
+            ]));
+        }
+
+        // Initialize chat database with archive and chat type fields if not exists
+        if(!localStorage.getItem('chat_db')) {
+            localStorage.setItem('chat_db', JSON.stringify([
+                { sender: "Doyen", text: "Bienvenue sur le nouveau Workspace R9 !", time: "09:00", timestamp: Date.now() - 86400000, chatType: "groupe", archived: false },
+                { sender: "Chef Departement 1", text: "Merci, on est prets pour le semestre.", time: "09:15", timestamp: Date.now() - 85000000, chatType: "groupe", archived: false }
+            ]));
+        }
+
+        // Initialize documents database if not exists
+        if(!localStorage.getItem('docs_db')) {
+            localStorage.setItem('docs_db', JSON.stringify([
+                { id: 1, name: "Guide_R9_2025.pdf", sender: "Doyen", timestamp: Date.now() - 86400000, size: "1.2 MB" },
+                { id: 2, name: "Budget_Provisoire.xlsx", sender: "Chef Departement 1", timestamp: Date.now() - 43200000, size: "845 KB" }
+            ]));
+        }
+
+        // Initialize calendar events if not exists
+        if(!localStorage.getItem('events_db')) {
+            const today = new Date();
+            localStorage.setItem('events_db', JSON.stringify([
+                { id: 1, date: today.toISOString().split('T')[0], title: "Reunion Conseil", type: "important" },
+                { id: 2, date: new Date(today.getTime() + 86400000).toISOString().split('T')[0], title: "Deadline Soumissions", type: "deadline" }
+            ]));
+        }
+
+        const authMap = {
+            "doyen@univ.edu": { role: "Doyen", file: "doyen.html" },
+            "chef1@univ.edu": { role: "Chef Departement 1", file: "chef.html" },
+            "chef2@univ.edu": { role: "Chef Departement 2", file: "chef.html" }
+        };
+
+        function handleLogin() {
+            const e = document.getElementById('email').value;
+            const p = document.getElementById('pass').value;
+            
+            if(authMap[e] && p === "123") {
+                localStorage.setItem('session', JSON.stringify(authMap[e]));
+                window.location.href = authMap[e].file;
+            } else {
+                document.getElementById('errorBox').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
